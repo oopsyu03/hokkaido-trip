@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hokkaido - November 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --white: #ffffff; --off-white: #f8f7f5; --mid: #c8c3ba; --dark: #2c2b28; --accent: #7a6e5f; --soft: #e8e4de; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--dark); font-weight: 300; line-height: 1.7; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; background: rgba(248,247,245,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--soft); }
+    nav .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; letter-spacing: 0.15em; color: var(--dark); text-decoration: none; font-weight: 400; }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a { text-decoration: none; color: var(--accent); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400; }
+    .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; background: linear-gradient(160deg, #e8e4de 0%, #d4cfc7 50%, #c5bfb5 100%); }
+    .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1542931287-023b922fa89b?w=1800&q=80'); background-size: cover; background-position: center; opacity: 0.35; }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 9vw, 7rem); font-weight: 300; line-height: 1.05; color: var(--dark); }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub { margin-top: 1.5rem; font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+    .scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); color: var(--accent); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+    section { padding: 6rem 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+    .container-wide { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--dark); margin-bottom: 2.5rem; line-height: 1.2; }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .intro { background: var(--white); }
+    .intro p { font-size: 1.1rem; color: var(--accent); line-height: 1.9; max-width: 620px; }
+    .itinerary { background: var(--off-white); }
+    .days { display: flex; flex-direction: column; }
+    .day { display: grid; grid-template-columns: 100px 1fr; gap: 0 2rem; padding: 2rem 0; border-bottom: 1px solid var(--soft); }
+    .day:first-child { border-top: 1px solid var(--soft); }
+    .day-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--soft); line-height: 1; text-align: right; }
+    .day-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--dark); margin-bottom: 0.3rem; }
+    .day-date { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.75rem; }
+    .day p { font-size: 0.9rem; color: var(--accent); line-height: 1.8; }
+    .places { background: var(--white); }
+    .places-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .place-card { background: var(--off-white); border: 1px solid var(--soft); padding: 2rem; transition: border-color 0.2s, transform 0.2s; }
+    .place-card:hover { border-color: var(--mid); transform: translateY(-3px); }
+    .place-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .place-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--dark); margin-bottom: 0.5rem; }
+    .place-card p { font-size: 0.85rem; color: var(--accent); line-height: 1.7; }
+    .food { background: var(--off-white); }
+    .food-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .food-item { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--soft); }
+    .food-item:first-child { border-top: 1px solid var(--soft); }
+    .food-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--dark); margin-bottom: 0.3rem; }
+    .food-desc { font-size: 0.85rem; color: var(--accent); line-height: 1.7; }
+    .food-tag { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); background: var(--accent); padding: 0.3rem 0.7rem; white-space: nowrap; }
+    .gallery { background: var(--dark); }
+    .gallery .section-label { color: var(--accent); }
+    .gallery .section-title { color: var(--white); }
+    .gallery-note { font-size: 0.8rem; color: var(--mid); margin-bottom: 2rem; font-style: italic; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.75rem; }
+    .gallery-item { background: #3a3835; overflow: hidden; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.3s, transform 0.4s; display: block; }
+    .gallery-item:hover img { opacity: 1; transform: scale(1.04); }
+    .g1 { grid-column: span 8; grid-row: span 2; height: 380px; }
+    .g2, .g3 { grid-column: span 4; height: 185px; }
+    .g4, .g5, .g6 { grid-column: span 4; height: 220px; }
+    footer { background: var(--dark); border-top: 1px solid #3a3835; padding: 3rem 0; text-align: center; }
+    footer p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--mid); font-style: italic; }
+    footer small { display: block; margin-top: 0.75rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: #4a4845; }
+  </style>
+</head>
+<body>
+  <nav><a href="#" class="logo">Hokkaido 2026</a><ul><li><a href="#itinerary">Itinerary</a></li><li><a href="#places">Places</a></li><li><a href="#food">Food</a></li><li><a href="#gallery">Gallery</a></li></ul></nav>
+  <div class="hero"><div class="hero-bg"></div><div class="hero-content"><p class="hero-eyebrow">A Journey to Japan's North</p><h1>Hok<em>kaido</em></h1><p class="hero-sub">November 2026</p></div><div class="scroll-hint">Scroll</div></div>
+  <section class="intro" id="intro"><div class="container"><p class="section-label">About the Trip</p><h2 class="section-title">Where the <em>first snow</em> falls</h2><p>Hokkaido in November is a world on the edge of winter — bare larches, steaming onsen, and the quiet before the ski season begins. From Sapporo's seafood markets to volcanic Noboribetsu, wrapped in the kind of cold that makes warm meals taste even better.</p></div></section>
+  <section class="itinerary" id="itinerary"><div class="container"><p class="section-label">Day by Day</p><h2 class="section-title">The <em>Itinerary</em></h2><div class="days">
+    <div class="day"><div class="day-num">01</div><div class="day-content"><div class="day-title">Arrival in Sapporo</div><div class="day-date">Day 1 - New Chitose Airport to Sapporo</div><p>Fly into New Chitose Airport, take the express train into Sapporo. Wander Tanukikoji shopping arcade and end the night with a bowl of miso ramen.</p></div></div>
+    <div class="day"><div class="day-num">02</div><div class="day-content"><div class="day-title">Sapporo City Day</div><div class="day-date">Day 2 - Sapporo</div><p>Morning at Nijo Market for fresh seafood breakfast. Visit the Historic Village of Hokkaido, the Hokkaido Museum, and the Sapporo Beer Museum.</p></div></div>
+    <div class="day"><div class="day-num">03</div><div class="day-content"><div class="day-title">Otaru Canal Town</div><div class="day-date">Day 3 - Day trip to Otaru</div><p>Take the 30-minute train to Otaru. Browse glasswork shops, pick up fresh sushi at Otaru Sushi Street, and watch the gas lamps flicker on at dusk along the canal.</p></div></div>
+    <div class="day"><div class="day-num">04</div><div class="day-content"><div class="day-title">Furano and Biei</div><div class="day-date">Day 4 - Central Hokkaido</div><p>Drive to the patchwork hills of Biei and the valley of Furano. Golden bare fields under grey November skies. Stop at Farm Tomita and enjoy lunch at a roadside cafe.</p></div></div>
+    <div class="day"><div class="day-num">05</div><div class="day-content"><div class="day-title">Noboribetsu Onsen</div><div class="day-date">Day 5 - Onsen Day</div><p>Head south to Noboribetsu, Hokkaido's most famous hot spring town. Walk the Jigokudani volcanic landscape and spend the afternoon soaking in mineral-rich baths.</p></div></div>
+    <div class="day"><div class="day-num">06</div><div class="day-content"><div class="day-title">Lake Toya and Showa Shinzan</div><div class="day-date">Day 6 - Volcanic Landscapes</div><p>Visit the caldera lake of Toya and the lava dome of Showa Shinzan. Take the ropeway for panoramic views, then enjoy a lakeside kaiseki dinner.</p></div></div>
+    <div class="day"><div class="day-num">07</div><div class="day-content"><div class="day-title">Farewell, Hokkaido</div><div class="day-date">Day 7 - Return to Sapporo and Departure</div><p>Final morning market run in Sapporo. Stock up on white chocolate, soup curry mixes, and Hokkaido dairy treats. Afternoon flight from New Chitose Airport.</p></div></div>
+  </div></div></section>
+  <section class="places" id="places"><div class="container-wide"><div class="container" style="padding:0;"><p class="section-label">Highlights</p><h2 class="section-title">Places to <em>Visit</em></h2></div><div class="places-grid" style="margin-top:2rem;">
+    <div class="place-card"><div class="place-icon">🏙️</div><h3>Sapporo</h3><p>Hokkaido's capital — famous for ramen, beer, and the iconic Clock Tower.</p></div>
+    <div class="place-card"><div class="place-icon">⛵</div><h3>Otaru</h3><p>A romantic canal town with 19th-century stone warehouses and artisan glassblowers.</p></div>
+    <div class="place-card"><div class="place-icon">🌾</div><h3>Biei and Furano</h3><p>Patchwork hills famous for lavender in summer — beautiful under November's muted palette.</p></div>
+    <div class="place-card"><div class="place-icon">♨️</div><h3>Noboribetsu Onsen</h3><p>Japan's premier onsen resort with the volcanic Jigokudani crater.</p></div>
+    <div class="place-card"><div class="place-icon">🌋</div><h3>Lake Toya</h3><p>A stunning caldera lake ringed by volcanic mountains.</p></div>
+    <div class="place-card"><div class="place-icon">🐟</div><h3>Nijo Market</h3><p>Sapporo's beloved outdoor seafood market — best visited at breakfast.</p></div>
+  </div></div></section>
+  <section class="food" id="food"><div class="container"><p class="section-label">Eat and Drink</p><h2 class="section-title">Food and <em>Flavors</em></h2><div class="food-list">
+    <div class="food-item"><div><div class="food-name">Miso Ramen</div><p class="food-desc">Sapporo's signature dish — rich miso broth with butter, corn, and chewy noodles. Try Ramen Alley in central Sapporo.</p></div><span class="food-tag">Must Try</span></div>
+    <div class="food-item"><div><div class="food-name">Uni (Sea Urchin)</div><p class="food-desc">Hokkaido's world-class uni — sweet, briny, and creamy. Order it over rice at Nijo Market.</p></div><span class="food-tag">Splurge</span></div>
+    <div class="food-item"><div><div class="food-name">Soup Curry</div><p class="food-desc">A Sapporo invention — light spiced broth curry with roasted vegetables and meat or seafood.</p></div><span class="food-tag">Local</span></div>
+    <div class="food-item"><div><div class="food-name">Genghis Khan (Jingisukan)</div><p class="food-desc">Hokkaido's beloved lamb barbecue on a domed iron grill. Best with cold Sapporo draft beer.</p></div><span class="food-tag">Classic</span></div>
+    <div class="food-item"><div><div class="food-name">Hokkaido Dairy</div><p class="food-desc">Japan's dairy heartland — the soft-serve, milk, and cheese are on another level. Don't miss the soft cream in Furano.</p></div><span class="food-tag">Anytime</span></div>
+    <div class="food-item"><div><div class="food-name">Kaiseki Dinner</div><p class="food-desc">A multi-course Japanese meal built around seasonal Hokkaido ingredients — sublime at a Lake Toya ryokan.</p></div><span class="food-tag">Dinner</span></div>
+  </div></div></section>
+  <section class="gallery" id="gallery"><div class="container-wide"><div style="max-width:900px; margin:0 auto 2rem; padding:0 2rem;"><p class="section-label">Memories</p><h2 class="section-title">Photo <em>Gallery</em></h2><p class="gallery-note">Add your own photos here after the trip — these are placeholders ready to be replaced.</p></div>
+    <div class="gallery-grid">
+      <div class="gallery-item g1"><img src="https://images.unsplash.com/photo-1542931287-023b922fa89b?w=900&q=80" alt="Hokkaido winter landscape" /></div>
+      <div class="gallery-item g2"><img src="https://images.unsplash.com/photo-1576502200916-3808e07386a5?w=500&q=80" alt="Otaru canal" /></div>
+      <div class="gallery-item g3"><img src="https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?w=500&q=80" alt="Japanese ramen" /></div>
+      <div class="gallery-item g4"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Japan street" /></div>
+      <div class="gallery-item g5"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Onsen" /></div>
+      <div class="gallery-item g6"><img src="https://images.unsplash.com/photo-1504198322253-cfa87a0ff25f?w=600&q=80" alt="Hokkaido landscape" /></div>
+    </div>
+  </div></section>
+  <footer><div class="container"><p>"The snow does not know where it is going — it simply falls."</p><small>Hokkaido - November 2026 - A Trip to Remember</small></div></footer>
+</body>
+</html>
